@@ -3,200 +3,278 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>KAIO — Искусственный интеллект новой эры</title>
-<meta name="description" content="KAIO — компания, создающая искусственный интеллект AVOD 3. Понятный, надёжный и полезный ИИ для людей и бизнеса." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Валентина Зубкова — тёплый сайт о любимом человеке</title>
+<meta name="description" content="Сайт-посвящение Валентине Зубковой. Тёплые слова, воспоминания и забота." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
 
-<header class="site-header">
-    <div class="header-inner">
-        <a href="index.html" class="logo">
-            <span class="logo-mark"></span>
-            <span>KAIO</span>
-        </a>
-        <button class="nav-toggle" aria-label="Меню">
-            <span></span><span></span><span></span>
-        </button>
-        <nav class="main-nav">
-            <a href="index.html" class="active">Главная</a>
-            <a href="avod3.html">AVOD 3</a>
-            <a href="research.html">Исследования</a>
-            <a href="news.html">Новости</a>
-            <a href="about.html">О компании</a>
-            <a href="contact.html">Контакты</a>
+<!-- Шейдерный холст на фон всей страницы -->
+<canvas id="bg-shader"></canvas>
+
+<!-- Зерно поверх -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Кастомный курсор -->
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+<!-- Прелоадер -->
+<div class="loader" id="loader">
+    <div class="loader-inner">
+        <div class="loader-line"><span data-loader-text>Валентина Зубкова</span></div>
+        <div class="loader-progress"><span id="loader-num">00</span><span>/</span><span>100</span></div>
+    </div>
+</div>
+
+<!-- Шапка -->
+<header class="nav">
+    <div class="nav-grid">
+        <div class="nav-mark">
+            <span class="nav-num">№ 01</span>
+            <span class="nav-name">В.&nbsp;Зубкова</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#hero" data-link>Начало</a>
+            <a href="#about" data-link>О ней</a>
+            <a href="#timeline" data-link>Годы</a>
+            <a href="#words" data-link>Слова</a>
+            <a href="#memory" data-link>Память</a>
         </nav>
+        <div class="nav-meta">
+            <span class="time" id="time">00:00</span>
+            <span class="dot"></span>
+            <span>с любовью</span>
+        </div>
     </div>
 </header>
 
-<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" data-section>
+    <div class="hero-grid">
+        <div class="hero-eyebrow">
+            <span class="line"></span>
+            <span>посвящение&nbsp;·&nbsp;тёплая страница&nbsp;·&nbsp;2026</span>
+        </div>
 
-<!-- Главный экран -->
-<section class="hero">
-    <div class="container">
-        <div class="hero-content">
-            <p class="eyebrow reveal">Представляем AVOD 3</p>
-            <h1 class="reveal reveal-delay-1">Искусственный интеллект,<br />который понимает людей.</h1>
-            <p class="lead reveal reveal-delay-2">
-                Мы в KAIO создаём технологии, помогающие думать, учиться и работать.
-                AVOD 3 — наша новая модель, обученная объяснять сложное простым языком,
-                рассуждать спокойно и быть полезной каждый день.
-            </p>
-            <div class="hero-actions reveal reveal-delay-3">
-                <a href="avod3.html" class="btn btn-primary">Узнать про AVOD 3</a>
-                <a href="research.html" class="btn btn-secondary btn-arrow">Наши исследования</a>
+        <h1 class="hero-title">
+            <span class="word" data-split>Валентина</span>
+            <span class="word italic" data-split>Зубкова</span>
+        </h1>
+
+        <div class="hero-bottom">
+            <div class="hero-quote">
+                <p>«Дом — это там, где тебя ждут с тёплыми ладонями и горячим чаем».</p>
+            </div>
+            <div class="hero-cta">
+                <span class="scroll-indicator">прокрутите вниз</span>
+                <span class="scroll-arrow"></span>
             </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-            <div class="orb"></div>
+
+        <!-- Маркеры швейцарской сетки -->
+        <div class="grid-mark gm-tl">[ A — 01 ]</div>
+        <div class="grid-mark gm-tr">[ B — 02 ]</div>
+        <div class="grid-mark gm-bl">[ C — 03 ]</div>
+        <div class="grid-mark gm-br">[ D — 04 ]</div>
+    </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about" data-section>
+    <div class="container">
+        <div class="section-head">
+            <div class="section-num">02 — О ней</div>
+            <h2 class="section-title reveal">
+                <span class="word" data-split>Бабушка,</span>
+                <span class="word italic" data-split>которую</span>
+                <span class="word" data-split>любят.</span>
+            </h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p class="lead">Валентина Зубкова — человек, рядом с которым становится спокойно. У неё мягкие руки, ясные глаза и память, в которой бережно хранятся имена, дни рождения и старые песни.</p>
+                <p>Она помнит всё. Кто из внуков любит варенье из вишни, у кого болело горло прошлой зимой, какой узор был на платье в день, когда родился первый ребёнок. Это особый талант — помнить любить.</p>
+                <p>Этот сайт — небольшой подарок. Тёплая страница, на которой собраны слова о ней, важные годы её жизни и наша благодарность.</p>
+            </div>
+
+            <aside class="about-aside reveal">
+                <div class="aside-row"><span class="k">Имя</span><span class="v">Валентина</span></div>
+                <div class="aside-row"><span class="k">Фамилия</span><span class="v">Зубкова</span></div>
+                <div class="aside-row"><span class="k">Роль</span><span class="v">Бабушка</span></div>
+                <div class="aside-row"><span class="k">Талант</span><span class="v">Помнить любить</span></div>
+                <div class="aside-row"><span class="k">Любимое</span><span class="v">Чай с малиной</span></div>
+                <div class="aside-row"><span class="k">Стиль</span><span class="v">Тёплый, спокойный</span></div>
+            </aside>
         </div>
     </div>
 </section>
 
-<!-- Свежие материалы -->
-<section class="section">
+<!-- ============ TIMELINE ============ -->
+<section class="timeline" id="timeline" data-section>
     <div class="container">
-        <div class="section-header reveal">
-            <h2>Свежее из KAIO</h2>
-            <a href="news.html" class="btn btn-secondary btn-arrow">Все материалы</a>
+        <div class="section-head">
+            <div class="section-num">03 — Годы</div>
+            <h2 class="section-title reveal">
+                <span class="word" data-split>Жизнь,</span>
+                <span class="word italic" data-split>которая</span>
+                <span class="word" data-split>греет.</span>
+            </h2>
         </div>
-        <div class="cards-grid">
-            <a href="news.html" class="card reveal">
-                <span class="tag">Релиз</span>
-                <h3>Запуск AVOD 3 для широкой аудитории</h3>
-                <p>Новая модель стала доступна всем пользователям. Мы рассказываем о том, что изменилось внутри и как это повлияло на качество ответов.</p>
-                <span class="meta">22 мая 2026</span>
-            </a>
-            <a href="news.html" class="card reveal reveal-delay-1">
-                <span class="tag">Исследование</span>
-                <h3>Как AVOD 3 учится рассуждать пошагово</h3>
-                <p>Мы поделились внутренним отчётом о методе обучения, который помогает модели разбирать задачу на шаги и объяснять каждый из них.</p>
-                <span class="meta">14 мая 2026</span>
-            </a>
-            <a href="news.html" class="card reveal reveal-delay-2">
-                <span class="tag">Компания</span>
-                <h3>Открываем исследовательский центр</h3>
-                <p>Мы расширяем команду и открываем новый офис, посвящённый безопасным методам разработки больших языковых моделей.</p>
-                <span class="meta">5 мая 2026</span>
-            </a>
+
+        <ol class="timeline-list">
+            <li class="t-item reveal">
+                <div class="t-year">детство</div>
+                <div class="t-body">
+                    <h3>Маленькая Валя</h3>
+                    <p>Босоногое лето, бабушкин сад, первое варенье на плите. Она училась слышать тишину и любить простые вещи.</p>
+                </div>
+            </li>
+            <li class="t-item reveal">
+                <div class="t-year">юность</div>
+                <div class="t-body">
+                    <h3>Первая любовь</h3>
+                    <p>Письма, написанные перьевой ручкой. Танцы во дворе под старый патефон. Платье в горошек, сшитое мамой.</p>
+                </div>
+            </li>
+            <li class="t-item reveal">
+                <div class="t-year">семья</div>
+                <div class="t-body">
+                    <h3>Свой дом</h3>
+                    <p>Тёплая кухня, на которой всегда что-то варится. Дети, которые потом приведут своих детей. Стол, за которым все умещаются.</p>
+                </div>
+            </li>
+            <li class="t-item reveal">
+                <div class="t-year">бабушка</div>
+                <div class="t-body">
+                    <h3>Внуки</h3>
+                    <p>Сказки на ночь, котлеты по утрам, тёплые носки осенью. Самые длинные обнимашки и самые честные советы.</p>
+                </div>
+            </li>
+            <li class="t-item reveal">
+                <div class="t-year">сегодня</div>
+                <div class="t-body">
+                    <h3>Здесь и сейчас</h3>
+                    <p>Чай с малиновым вареньем, окно в сад, старая радиостанция. И мы — рядом, рядом, рядом.</p>
+                </div>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ============ WORDS ============ -->
+<section class="words" id="words" data-section>
+    <div class="container">
+        <div class="section-head">
+            <div class="section-num">04 — Слова</div>
+            <h2 class="section-title reveal">
+                <span class="word" data-split>То,</span>
+                <span class="word italic" data-split>что</span>
+                <span class="word" data-split>хочется сказать.</span>
+            </h2>
+        </div>
+
+        <div class="word-grid">
+            <figure class="quote reveal">
+                <blockquote>«Бабушка Валя умеет слушать так, что начинаешь слышать сам себя».</blockquote>
+                <figcaption>— внучка</figcaption>
+            </figure>
+            <figure class="quote reveal">
+                <blockquote>«Её борщ — это маленькая родина в тарелке».</blockquote>
+                <figcaption>— внук</figcaption>
+            </figure>
+            <figure class="quote reveal">
+                <blockquote>«Когда она говорит „всё будет хорошо“, в это правда веришь».</blockquote>
+                <figcaption>— дочь</figcaption>
+            </figure>
+            <figure class="quote reveal">
+                <blockquote>«Спасибо, что научила нас не торопиться».</blockquote>
+                <figcaption>— семья</figcaption>
+            </figure>
         </div>
     </div>
 </section>
 
-<!-- Про продукт -->
-<section class="section">
+<!-- ============ MEMORY ============ -->
+<section class="memory" id="memory" data-section>
     <div class="container">
-        <div class="feature-row">
-            <div class="feature-text reveal">
-                <p class="eyebrow">AVOD 3</p>
-                <h2>Сильнее. Спокойнее. Понятнее.</h2>
-                <p>AVOD 3 — третье поколение нашего флагманского ИИ. Модель быстрее находит суть вопроса, лучше держит контекст длинных диалогов и аккуратнее отвечает там, где речь идёт о людях, здоровье и решениях.</p>
-                <p>Мы делали её так, чтобы человек чувствовал: рядом не сухая программа, а собранный собеседник, который говорит по делу.</p>
-                <a href="avod3.html" class="btn btn-secondary btn-arrow" style="margin-top: 16px;">Подробнее о модели</a>
-            </div>
-            <div class="feature-visual reveal reveal-delay-1">
-                <span class="label-tag">AVOD 3 · 2026</span>
-                <div class="grid-lines"></div>
-            </div>
+        <div class="section-head">
+            <div class="section-num">05 — Память</div>
+            <h2 class="section-title reveal">
+                <span class="word" data-split>Маленькие</span>
+                <span class="word italic" data-split>важные</span>
+                <span class="word" data-split>вещи.</span>
+            </h2>
         </div>
 
-        <div class="feature-row reverse">
-            <div class="feature-visual reveal">
-                <span class="label-tag">Безопасность</span>
-                <div class="grid-lines"></div>
+        <div class="memory-grid">
+            <div class="m-card reveal">
+                <span class="m-tag">01</span>
+                <h3>Старая чашка</h3>
+                <p>С отколотым краем и розами по бокам. В ней всегда чай покрепче.</p>
             </div>
-            <div class="feature-text reveal reveal-delay-1">
-                <p class="eyebrow">Подход</p>
-                <h2>Технологии, которым можно доверять.</h2>
-                <p>Каждая версия AVOD проходит независимую проверку на устойчивость, точность и уважение к пользователю. Мы публикуем результаты тестирования и открыто говорим об ограничениях модели.</p>
-                <p>Мы считаем, что искусственный интеллект должен быть инструментом, а не загадкой.</p>
-                <a href="research.html" class="btn btn-secondary btn-arrow" style="margin-top: 16px;">Принципы работы</a>
+            <div class="m-card reveal">
+                <span class="m-tag">02</span>
+                <h3>Платок</h3>
+                <p>Тёплый, шерстяной, пахнущий домом. Возвращается из шкафа каждой осенью.</p>
+            </div>
+            <div class="m-card reveal">
+                <span class="m-tag">03</span>
+                <h3>Песня</h3>
+                <p>Та самая, которую она напевает у плиты. Никто не помнит слов, но мелодия — родная.</p>
+            </div>
+            <div class="m-card reveal">
+                <span class="m-tag">04</span>
+                <h3>Сад</h3>
+                <p>Смородина, мята, флоксы. И ладони, которые знают каждую веточку.</p>
+            </div>
+            <div class="m-card reveal">
+                <span class="m-tag">05</span>
+                <h3>Письмо</h3>
+                <p>Аккуратный почерк, ровные строчки, в конце — «целую, твоя бабуля».</p>
+            </div>
+            <div class="m-card reveal">
+                <span class="m-tag">06</span>
+                <h3>Вечер</h3>
+                <p>Лампа, тишина, тиканье часов. И ощущение, что всё на своих местах.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Цифры -->
-<section class="section">
+<!-- ============ FINAL ============ -->
+<section class="final" data-section>
     <div class="container">
-        <div class="section-header reveal">
-            <h2>Кратко о нас</h2>
-        </div>
-        <div class="stats-grid">
-            <div class="stat reveal">
-                <div class="num"><span data-count="2021">0</span></div>
-                <div class="label">Год основания KAIO</div>
-            </div>
-            <div class="stat reveal reveal-delay-1">
-                <div class="num"><span data-count="3" data-suffix=" поколения">0</span></div>
-                <div class="label">Моделей AVOD выпущено</div>
-            </div>
-            <div class="stat reveal reveal-delay-2">
-                <div class="num"><span data-count="42" data-suffix=" страны">0</span></div>
-                <div class="label">Где работают наши клиенты</div>
-            </div>
-            <div class="stat reveal reveal-delay-3">
-                <div class="num"><span data-count="180" data-suffix="+">0</span></div>
-                <div class="label">Сотрудников и исследователей</div>
-            </div>
-        </div>
+        <p class="final-eyebrow">06 — Слово напоследок</p>
+        <h2 class="final-title">
+            <span class="word" data-split>Спасибо,</span>
+            <span class="word italic" data-split>бабушка</span>
+            <span class="word" data-split>Валентина.</span>
+        </h2>
+        <p class="final-text">За тёплые ладони, за честные слова, за то, что ты есть. Этот сайт — маленькая, но искренняя благодарность от тех, кто тебя любит.</p>
     </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-band reveal">
-    <h2>Попробуйте AVOD 3 в работе.</h2>
-    <p>Мы открываем доступ к модели для частных пользователей, школ, исследователей и команд. Расскажите, чем мы можем быть полезны.</p>
-    <a href="contact.html" class="btn btn-primary">Связаться с нами</a>
-</section>
-
-</main>
-
-<footer class="site-footer">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <span class="logo-mark"></span>
-                    <span>KAIO</span>
-                </a>
-                <p>Создаём искусственный интеллект, который помогает людям думать, учиться и работать спокойнее.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Продукт</h4>
-                <ul>
-                    <li><a href="avod3.html">AVOD 3</a></li>
-                    <li><a href="research.html">Исследования</a></li>
-                    <li><a href="news.html">Обновления</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Компания</h4>
-                <ul>
-                    <li><a href="about.html">О нас</a></li>
-                    <li><a href="news.html">Новости</a></li>
-                    <li><a href="contact.html">Контакты</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Связь</h4>
-                <ul>
-                    <li><a href="contact.html">Поддержка</a></li>
-                    <li><a href="contact.html">Пресса</a></li>
-                    <li><a href="contact.html">Карьера</a></li>
-                </ul>
-            </div>
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <span class="f-num">№ 01</span>
+            <span class="f-name">Валентина Зубкова</span>
         </div>
-        <div class="footer-bottom">
-            <span>© 2026 KAIO. Все права защищены.</span>
-            <span>Москва · Санкт-Петербург · Новосибирск</span>
+        <div class="f-center">сделано с теплом · 2026</div>
+        <div class="f-right">
+            <a href="#hero" data-link>наверх ↑</a>
         </div>
     </div>
 </footer>
 
+<!-- Three.js для шейдера -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="assets/js/shader.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
